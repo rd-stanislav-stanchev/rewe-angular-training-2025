@@ -1,0 +1,11 @@
+<p>dashboard!</p>
+
+<p>
+  Full name: {{ user.firstName | uppercase }} {{ user.lastName | uppercase }}
+</p>
+<p>
+  Amount: {{ user.creditAmount | currency:'EUR':true:'1.4-4' }}
+</p>
+<p>
+  Email: {{ (user.email | split:'@')[0] }}
+</p>

@@ -1,0 +1,17 @@
+<!-- Old syntax -->
+<p *ngIf="showParagraph">This is a paragraph</p>
+<!-- New syntax -->
+<!-- @if (showParagraph) {
+   <p>This is a paragraph</p>
+} -->
+<!-- Old syntax -->
+<ul>
+  <li *ngFor="let item of items;
+  let i = index;">{{ i }} - {{ item }}</li>
+</ul>
+<!-- New syntax -->
+<ul>
+  @for (item of items; track $index) {
+    <li>{{ $index }} - {{ item }}</li>
+  }
+</ul>

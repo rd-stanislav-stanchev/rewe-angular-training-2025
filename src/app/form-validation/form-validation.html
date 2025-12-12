@@ -1,0 +1,48 @@
+<form [formGroup]="profileForm">
+  <p>Form status: {{profileForm.status}}</p>
+  <label>Full name:</label><input placeholder="Full name" formControlName="fullName"><br/>
+  @if (isControlInvalid('fullName')) {
+    <p>Your name is required</p>
+  }
+  <label>Email:</label><input placeholder="Email" formControlName="email">
+  @if (isControlInvalid('email')) {
+    <p>Your email is not valid</p>
+  }
+  <br/>
+  <label>Password:</label><input placeholder="Password" formControlName="password"><br>
+  <label>Confirm password:</label><input placeholder="Confirm password" formControlName="confirmPassword">
+  @if (!doPasswordsMatch() && profileForm.controls.confirmPassword.touched) {
+    <p>Your passwords do not match!</p>
+  }
+  <br>
+  <label>Age:</label><input placeholder="Age" formControlName="age"><br/>
+  @if (isControlInvalid('email')) {
+    <p>Your age needs to be above 18</p>
+  }
+  <div formGroupName="address">
+    <label>Street:</label><input placeholder="Street" formControlName="street">
+    @if (isControlInvalid('address.street')) {
+      <p>Street is required</p>
+    }
+    <br/>
+    <label>City:</label><input placeholder="City" formControlName="city"><br/>
+    @if (isControlInvalid('address.city')) {
+      <p>City is required</p>
+    }
+    <label>Zip:</label><input placeholder="Zip" formControlName="zip"><br/>
+    @if (isControlInvalid('address.zip')) {
+      <p>ZIP needs to be 5-digits only</p>
+    }
+  </div>
+
+
+  <br/>
+  @if (isFormInvalid()) {
+    <p>You form is not valid!</p>
+  }
+  <br/>
+
+  <button type="button" [disabled]="isFormInvalid()">Submit</button>
+  <button type="button" [disabled]="!isFormInvalid()" (click)="onReset()">Reset</button>
+
+</form>
